@@ -12,12 +12,12 @@ extension UIButton {
     
     /// 纯文字 多状态 非富文本
     convenience init(titleButton title: String, fSize: CGFloat, tColor: UIColor, bgImage: UIImage? = nil) {
-        self.init(titleButton: [title], fSizes: [fSize], tColors: [tColor], states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        self.init(titleButton: [title], fSizes: [fSize], tColors: [tColor], states: [.normal], bgImages: bgImage.map { [$0] })
     }
     
     /// 纯文字 单状态 富文本
     convenience init(titleButton attributeString: NSAttributedString, bgImage: UIImage? = nil) {
-        self.init(titleButton: [attributeString], states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        self.init(titleButton: [attributeString], states: [.normal], bgImages: bgImage.map { [$0] })
     }
     
     /// 纯文字 多状态 非富文本
@@ -34,7 +34,7 @@ extension UIButton {
     
     /// 纯文字 单状态 非富文本
     func setState(titleButton title: String, fSize: CGFloat, tColor: UIColor, bgImage: UIImage? = nil) {
-        setStates(titleButton: [title], fSizes: [fSize], tColors: [tColor], states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        setStates(titleButton: [title], fSizes: [fSize], tColors: [tColor], states: [.normal], bgImages: bgImage.map { [$0] })
     }
     
     /// 纯文字 多状态 非富文本
@@ -53,7 +53,7 @@ extension UIButton {
     
     /// 纯文字 单状态 富文本
     func setState(titleButton attributeString: NSAttributedString, bgImage: UIImage? = nil) {
-        setStates(titleButton: [attributeString], states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        setStates(titleButton: [attributeString], states: [.normal], bgImages: bgImage.map { [$0] })
     }
     
     /// 纯文字 多状态 富文本
@@ -80,7 +80,7 @@ extension UIButton {
     
     /// 纯图片 单状态
     convenience init(imageButton image:UIImage, bgImage: UIImage? = nil) {
-        self.init(imageButton: [image], states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        self.init(imageButton: [image], states: [.normal], bgImages: bgImage.map { [$0] })
         
     }
     
@@ -92,7 +92,7 @@ extension UIButton {
     
     /// 纯图片 单状态
     func setState(imageButton image:UIImage, bgImage: UIImage? = nil) {
-        setStates(imageButton: [image], states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        setStates(imageButton: [image], states: [.normal], bgImages: bgImage.map { [$0] })
     }
     
     /// 纯图片 多状态
@@ -125,7 +125,7 @@ extension UIButton {
     
     /// 图文混合 单状态 富文本
     func setState(mixButton attributeString: NSAttributedString, image: UIImage, bgImage: UIImage? = nil) {
-        setStates(mixButton: [attributeString], images: [image], states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        setStates(mixButton: [attributeString], images: [image], states: [.normal], bgImages: bgImage.map { [$0] })
     }
     
     /// 图文混合 多状态 非富文本
@@ -144,7 +144,7 @@ extension UIButton {
     
     /// 图文混合 单状态 非富文本
     func setState(mixButton title: String, fSize: CGFloat, tColor: UIColor, image: UIImage, bgImage: UIImage? = nil) {
-        setStates(mixButton: [title], fSizes: [fSize], tColors: [tColor], images: [image],states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        setStates(mixButton: [title], fSizes: [fSize], tColors: [tColor], images: [image],states: [.normal], bgImages: bgImage.map { [$0] })
     }
     
     /// 图文混合 多状态 富文本
@@ -155,7 +155,7 @@ extension UIButton {
     
     /// 图文混合 单状态 富文本
     convenience init(mixButton attributeString: NSAttributedString, image: UIImage, bgImage: UIImage? = nil) {
-        self.init(mixButton: [attributeString], images: [image], states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        self.init(mixButton: [attributeString], images: [image], states: [.normal], bgImages: bgImage.map { [$0] })
     }
     
     /// 图文混合 多状态 非富文本
@@ -166,7 +166,7 @@ extension UIButton {
     
     /// 图文混合 单状态 非富文本
     convenience init(mixButton title: String, fSize: CGFloat, tColor: UIColor, image: UIImage, bgImage: UIImage? = nil) {
-        self.init(mixButton: [title], fSizes: [fSize], tColors: [tColor], images: [image], states: [.normal], bgImages: bgImage == nil ? nil : [bgImage!])
+        self.init(mixButton: [title], fSizes: [fSize], tColors: [tColor], images: [image], states: [.normal], bgImages: bgImage.map { [$0] })
     }
     
 }
