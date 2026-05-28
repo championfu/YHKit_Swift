@@ -18,7 +18,7 @@ extension UITableView {
             objc_setAssociatedObject(self, &associateKey, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         }
         get{
-            objc_getAssociatedObject(self, &associateKey) as! [String]
+            return objc_getAssociatedObject(self, &associateKey) as? [String] ?? []
         }
     }
     

@@ -18,7 +18,7 @@ extension UITextView {
     
     
     @objc var fontHeight: CGFloat {
-        self.font!.lineHeight
+        self.font?.lineHeight ?? UIFont.systemFont(ofSize: UIFont.systemFontSize).lineHeight
     }
     
     @objc var attributedTexts: [AString]? {
@@ -75,11 +75,11 @@ extension UITextView {
     
     /// font必须先设置，后设置font，计算有误
     func fitWidth() -> CGFloat {
-        text?.width(font!) ?? 0
+        text?.width(font ?? UIFont.systemFont(ofSize: UIFont.systemFontSize)) ?? 0
     }
     
     /// font必须先设置，后设置font，计算有误
     func fitHeight(_ width: CGFloat) -> CGFloat {
-        text?.height(font!, width) ?? 0
+        text?.height(font ?? UIFont.systemFont(ofSize: UIFont.systemFontSize), width) ?? 0
     }
 }
